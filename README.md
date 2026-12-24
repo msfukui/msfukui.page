@@ -2,9 +2,11 @@
 
 [![build the latest container & publish](https://github.com/msfukui/msfukui.page/actions/workflows/ghcr-publish.yml/badge.svg)](https://github.com/msfukui/msfukui.page/actions/workflows/ghcr-publish.yml)
 
-msfukui's website by Hugo and Minimal.
+msfukui's website by Hugo and Hugo Coder.
 
 ## Setup
+
+Initialize the theme with `git submodule update --init`. Install [Dart Sass](https://sass-lang.com/install/) (2.3.0 in CI) and make sure `sass` is on your PATH.
 
 Install Hugo (https://gohugo.io/getting-started/installing/) for macOS.
 
