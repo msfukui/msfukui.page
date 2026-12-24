@@ -49,7 +49,13 @@ jobs:
           sed -i 's|\.\./webfonts|../fonts|' font-awesome/_variables.scss
       -
         name: Build contents
-        run: hugo --minify
+        run: |
+          hugo --minify
+          test -f public/posts/index.html
+          grep -Fq '/blog/posts/' public/index.html
+          grep -Fq '/blog/fonts/' public/index.html
+          grep -Fq '/blog/css/' public/index.html
+          grep -Fq '/blog/images/msfukui.jpg' public/index.html
       -
         name: Set up QEMU
         uses: docker/setup-qemu-action@v4.4.0
