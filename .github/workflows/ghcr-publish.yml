@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-    paths_ignore:
+    paths-ignore:
       - README.md
       - .gitignore
       - exampleSite/**
@@ -23,7 +23,7 @@ jobs:
     steps:
       -
         name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           submodules: true
           fetch-depth: 0
@@ -34,15 +34,29 @@ jobs:
           hugo-version: 'latest'
           dart-sass-version: '2.3.0'
       -
+        name: Migrate Hugo Coder SCSS for Dart Sass
+        run: |
+          mkdir -p assets
+          mkdir assets/scss
+          cp -R themes/hugo-coder/assets/scss/. assets/scss/
+          cd assets/scss
+          npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund sass-migrator@2.7.0
+          export PATH="$RUNNER_TEMP/node_modules/.bin:$PATH"
+          sass-migrator module --migrate-deps coder*.scss
+          sass-migrator if-function --migrate-deps coder*.scss
+          # The migrator cannot infer selector dependencies or the theme's font path override.
+          sed -i '1i@use "font-awesome/core";\n@use "font-awesome/solid";' _content.scss
+          sed -i 's|\.\./webfonts|../fonts|' font-awesome/_variables.scss
+      -
         name: Build contents
         run: hugo --minify
       -
         name: Set up QEMU
-        uses: docker/setup-qemu-action@v2
+        uses: docker/setup-qemu-action@v4.4.0
       -
         name: Set up Docker Buildx
         id: buildx
-        uses: docker/setup-buildx-action@v2
+        uses: docker/setup-buildx-action@v4.4.1
       -
         name: Builder instance name
         run: echo ${{ steps.buildx.outputs.name }}
@@ -51,7 +65,7 @@ jobs:
         run: echo ${{ steps.buildx.outputs.platforms }}
       -
         name: Login to GitHub Container Registry
-        uses: docker/login-action@v2
+        uses: docker/login-action@v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -60,31 +74,21 @@ jobs:
         name: Set docker version tags
         id: tags
         run: |
-          REGISTRY="ghcr.io/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}"
-
-          # Strip git ref prefix from version
-          VERSION=$(echo "${{ github.ref }}" | sed -e 's,.*/\(.*\),\1,')
-
-          # Strip "v" prefix from tag name
-          [[ "${{ github.ref }}" == "refs/tags/"* ]] && VERSION=$(echo $VERSION | sed -e 's/^v//')
-
-          # Use Docker `latest` tag convention
-          [ "$VERSION" == "main" ] && TAGS="${REGISTRY}:latest"
-          [ "$VERSION" != "main" ] && TAGS="${REGISTRY}:latest,${REGISTRY}:$VERSION"
-
-          echo $TAGS
-
-          # Set value to this step's outputs
-          echo "::set-output name=name::$TAGS"
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER}/${IMAGE_NAME}"
+          tags="$image:latest"
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            tags+=",$image:${GITHUB_REF_NAME#v}"
+          fi
+          echo "tags=$tags" >> "$GITHUB_OUTPUT"
       -
         name: Build and push
         id: docker_build_push
-        uses: docker/build-push-action@v2
+        uses: docker/build-push-action@v7.4.0
         with:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ${{ steps.tags.outputs.name }}
+          tags: ${{ steps.tags.outputs.tags }}
       -
         name: Image digest
         run: echo ${{ steps.docker_build_push.outputs.digest }}
