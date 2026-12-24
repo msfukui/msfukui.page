@@ -2,3 +2,5 @@ public/
 resources/
 **/themes/
 *.lock
+
+!/.github/workflows/actions.lock
