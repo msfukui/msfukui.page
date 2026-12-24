@@ -9,7 +9,7 @@ description: self-introduction
 
 ## 著者について
 
-<img src="/images/msfukui.jpg" title="きーちゃん" alt="ねこの写真" width="20%" height="20%">
+<img src="../images/msfukui.jpg" title="きーちゃん" alt="ねこの写真" width="20%" height="20%">
 
 (写真は昔の実家ねこのきーちゃんです.)
 

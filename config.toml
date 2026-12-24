@@ -1,4 +1,4 @@
-baseURL = "/"
+baseURL = "https://msfukui.page/blog/"
 locale = "ja"
 defaultcontentlanguage = "ja"
 title = "msfukui.page"
@@ -18,9 +18,9 @@ style = "github-dark"
     info = "おおまさのみみはそらのみみ。"
     description = "msfukui's personal website"
     keywords = "blog,developer,personal"
-    avatarurl = "/images/msfukui.jpg"
-    favicon_32 = "/images/msfukui.ico"
-    touchIcon = "/images/msfukui.ico"
+    avatarurl = "images/msfukui.jpg"
+    favicon_32 = "images/msfukui.ico"
+    touchIcon = "images/msfukui.ico"
     since = 2021
     enableTwemoji = true
     colorScheme = "auto"
@@ -40,22 +40,22 @@ style = "github-dark"
   url = "https://twitter.com/msfukui"
 
 [[menu.main]]
-    url = "/about/"
+    url = "about/"
     name = "About"
     weight = 1
 
 [[menu.main]]
-    url = "/posts/"
+    url = "posts/"
     name = "Posts"
     weight = 2
 
 [[menu.main]]
-    url = "/slides/"
+    url = "slides/"
     name = "Slides"
     weight = 3
 
 [[menu.main]]
-    url = "/projects/"
+    url = "projects/"
     name = "Projects"
     weight = 4
 

@@ -9,6 +9,6 @@ LABEL org.opencontainers.image.version="0.0.3"
 
 RUN rm /etc/nginx/nginx.conf /etc/nginx/conf.d/default.conf
 COPY docker/nginx/conf /etc/nginx
-COPY public /usr/share/nginx/html
+COPY public /usr/share/nginx/html/blog
 RUN find /usr/share/nginx/html -type d -exec chmod o+rx {} +
 RUN find /usr/share/nginx/html -type f -exec chmod o+r  {} +
