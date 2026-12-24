@@ -43,6 +43,18 @@ And go to `http://localhost:1313`.
 
 (`-D` is include content marked as draft.)
 
+## Update GitHub Actions
+
+Install the GitHub CLI extension once with `gh extension install github/gh-actions-lock`.
+After changing an action version in a workflow, run:
+
+```sh
+gh actions-lock
+gh actions-lock --no-fix
+```
+
+Review the pinned commits and commit `.github/workflows/actions.lock` together with the workflow changes.
+
 ## Publish (manual)
 
 Below are the steps to manually build the content, build the container image and push.
